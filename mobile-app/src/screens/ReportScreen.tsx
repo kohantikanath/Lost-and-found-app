@@ -89,68 +89,72 @@ const ReportScreen = () => {
 
   // Using only standard style prop, NO className for this test
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: 'white' }}>
-      <ScrollView style={{ padding: 16 }} contentContainerStyle={{ paddingBottom: 100 }}>
-        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#111827', marginBottom: 24 }}>Report an Item</Text>
+    <SafeAreaView className="flex-1 bg-dark">
+      <ScrollView className="px-4" contentContainerStyle={{ paddingBottom: 100 }}>
+        <Text className="text-2xl font-bold text-white mb-6 mt-4">Report an Item</Text>
 
-        <View style={{ flexDirection: 'row', backgroundColor: '#f3f4f6', padding: 4, borderRadius: 8, marginBottom: 24 }}>
+        <View className="flex-row bg-card p-1 rounded-xl mb-6">
             <TouchableOpacity 
-                style={{ flex: 1, paddingVertical: 12, borderRadius: 6, backgroundColor: type === 'found' ? 'white' : 'transparent' }}
+                className={`flex-1 py-3 rounded-lg ${type === 'found' ? 'bg-primary' : 'bg-transparent'}`}
                 onPress={() => setType('found')}
             >
-                <Text style={{ textAlign: 'center', fontWeight: 'bold', color: type === 'found' ? '#2563eb' : '#6b7280' }}>I FOUND AN ITEM</Text>
+                <Text className={`text-center font-bold ${type === 'found' ? 'text-white' : 'text-gray-400'}`}>I FOUND AN ITEM</Text>
             </TouchableOpacity>
             <TouchableOpacity 
-                style={{ flex: 1, paddingVertical: 12, borderRadius: 6, backgroundColor: type === 'lost' ? 'white' : 'transparent' }}
+                className={`flex-1 py-3 rounded-lg ${type === 'lost' ? 'bg-secondary' : 'bg-transparent'}`}
                 onPress={() => setType('lost')}
             >
-                <Text style={{ textAlign: 'center', fontWeight: 'bold', color: type === 'lost' ? '#dc2626' : '#6b7280' }}>I LOST AN ITEM</Text>
+                <Text className={`text-center font-bold ${type === 'lost' ? 'text-white' : 'text-gray-400'}`}>I LOST AN ITEM</Text>
             </TouchableOpacity>
         </View>
 
-        <View style={{ gap: 16 }}>
+        <View className="space-y-4">
             <View>
-                <Text style={{ color: '#374151', fontWeight: '500', marginBottom: 4 }}>Item Name *</Text>
+                <Text className="text-gray-300 font-medium mb-1 ml-1">Item Name *</Text>
                 <TextInput 
-                    style={{ backgroundColor: '#f9fafb', borderColor: '#e5e7eb', borderWidth: 1, borderRadius: 8, paddingHorizontal: 16, paddingVertical: 12 }}
+                    className="bg-card border border-gray-700 rounded-xl px-4 py-3 text-white"
                     placeholder="e.g. Blue Wallet"
+                    placeholderTextColor="#6B7280"
                     value={title}
                     onChangeText={setTitle}
                 />
             </View>
 
-            <View>
-                <Text style={{ color: '#374151', fontWeight: '500', marginBottom: 4 }}>Category *</Text>
+            <View className="mt-4">
+                <Text className="text-gray-300 font-medium mb-1 ml-1">Category *</Text>
                 <TextInput 
-                    style={{ backgroundColor: '#f9fafb', borderColor: '#e5e7eb', borderWidth: 1, borderRadius: 8, paddingHorizontal: 16, paddingVertical: 12 }}
+                    className="bg-card border border-gray-700 rounded-xl px-4 py-3 text-white"
                     placeholder="e.g. Electronics, ID Card"
+                    placeholderTextColor="#6B7280"
                     value={category}
                     onChangeText={setCategory}
                 />
             </View>
 
-            <View>
-                <Text style={{ color: '#374151', fontWeight: '500', marginBottom: 4 }}>Location *</Text>
+            <View className="mt-4">
+                <Text className="text-gray-300 font-medium mb-1 ml-1">Location *</Text>
                 <TextInput 
-                    style={{ backgroundColor: '#f9fafb', borderColor: '#e5e7eb', borderWidth: 1, borderRadius: 8, paddingHorizontal: 16, paddingVertical: 12 }}
+                    className="bg-card border border-gray-700 rounded-xl px-4 py-3 text-white"
                     placeholder={type === 'found' ? "Where did you find it?" : "Where did you lose it?"}
+                    placeholderTextColor="#6B7280"
                     value={location}
                     onChangeText={setLocation}
                 />
             </View>
 
-            <View>
-                <Text style={{ color: '#374151', fontWeight: '500', marginBottom: 4 }}>Date</Text>
-                <View style={{ backgroundColor: '#f3f4f6', borderRadius: 8, paddingHorizontal: 16, paddingVertical: 12 }}>
-                    <Text style={{ color: '#6b7280' }}>{new Date().toLocaleDateString()} (Today)</Text>
+            <View className="mt-4">
+                <Text className="text-gray-300 font-medium mb-1 ml-1">Date</Text>
+                <View className="bg-card border border-gray-700 rounded-xl px-4 py-3">
+                    <Text className="text-gray-400">{new Date().toLocaleDateString()} (Today)</Text>
                 </View>
             </View>
 
-            <View>
-                <Text style={{ color: '#374151', fontWeight: '500', marginBottom: 4 }}>Description</Text>
+            <View className="mt-4">
+                <Text className="text-gray-300 font-medium mb-1 ml-1">Description</Text>
                 <TextInput 
-                    style={{ backgroundColor: '#f9fafb', borderColor: '#e5e7eb', borderWidth: 1, borderRadius: 8, paddingHorizontal: 16, paddingVertical: 12, height: 96 }}
+                    className="bg-card border border-gray-700 rounded-xl px-4 py-3 text-white h-24"
                     placeholder="Provide more details..."
+                    placeholderTextColor="#6B7280"
                     multiline
                     textAlignVertical="top"
                     value={description}
@@ -158,25 +162,26 @@ const ReportScreen = () => {
                 />
             </View>
             
-             <View>
-                <Text style={{ color: '#374151', fontWeight: '500', marginBottom: 4 }}>Contact Info (Optional)</Text>
+             <View className="mt-4">
+                <Text className="text-gray-300 font-medium mb-1 ml-1">Contact Info (Optional)</Text>
                 <TextInput 
-                    style={{ backgroundColor: '#f9fafb', borderColor: '#e5e7eb', borderWidth: 1, borderRadius: 8, paddingHorizontal: 16, paddingVertical: 12 }}
+                    className="bg-card border border-gray-700 rounded-xl px-4 py-3 text-white"
                     placeholder="Phone or Email"
+                    placeholderTextColor="#6B7280"
                     value={contactInfo}
                     onChangeText={setContactInfo}
                 />
             </View>
 
-            <View>
-                <Text style={{ color: '#374151', fontWeight: '500', marginBottom: 8 }}>Image {type === 'found' && '*'}</Text>
-                <TouchableOpacity onPress={pickImage} style={{ borderStyle: 'dotted', borderWidth: 2, borderColor: '#d1d5db', borderRadius: 8, height: 160, justifyContent: 'center', alignItems: 'center', backgroundColor: '#f9fafb' }}>
+            <View className="mt-4">
+                <Text className="text-gray-300 font-medium mb-2">Image {type === 'found' && '*'}</Text>
+                <TouchableOpacity onPress={pickImage} className="border-2 border-dashed border-gray-700 rounded-xl h-40 justify-center items-center bg-card">
                     {imageUri ? (
-                        <Image source={{ uri: imageUri }} style={{ width: '100%', height: '100%', borderRadius: 8 }} resizeMode="cover" />
+                        <Image source={{ uri: imageUri }} className="w-full h-full rounded-xl" resizeMode="cover" />
                     ) : (
-                        <View style={{ alignItems: 'center' }}>
-                            <Text style={{ color: '#9ca3af', fontSize: 18 }}>+</Text>
-                            <Text style={{ color: '#9ca3af' }}>Tap to upload image</Text>
+                        <View className="items-center">
+                            <Text className="text-gray-500 text-2xl mb-1">+</Text>
+                            <Text className="text-gray-500">Tap to upload image</Text>
                         </View>
                     )}
                 </TouchableOpacity>
@@ -184,14 +189,14 @@ const ReportScreen = () => {
         </View>
 
         <TouchableOpacity 
-            style={{ marginTop: 32, paddingVertical: 16, borderRadius: 8, backgroundColor: loading ? '#9ca3af' : '#2563eb' }}
+            className={`mt-8 py-4 rounded-xl ${loading ? 'bg-gray-600' : 'bg-primary'} shadow-lg shadow-blue-500/20`}
             onPress={handleSubmit}
             disabled={loading}
         >
             {loading ? (
                 <ActivityIndicator color="white" />
             ) : (
-                <Text style={{ color: 'white', textAlign: 'center', fontWeight: 'bold', fontSize: 18 }}>Submit Report</Text>
+                <Text className="text-white text-center font-bold text-lg">Submit Report</Text>
             )}
         </TouchableOpacity>
 

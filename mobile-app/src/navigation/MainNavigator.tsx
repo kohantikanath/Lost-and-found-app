@@ -15,8 +15,8 @@ const MainNavigator = () => {
 
   if (loading) {
     return (
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-        <ActivityIndicator size="large" color="#2563eb" />
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#1A0D0A' }}>
+        <ActivityIndicator size="large" color="#3AC9FA" />
       </View>
     );
   }
@@ -48,7 +48,17 @@ const MainNavigator = () => {
           <Stack.Screen 
             name="ItemDetail" 
             component={ItemDetailScreen} 
-            options={{ title: 'Item Details' }} 
+            options={{ 
+                title: 'Item Details',
+                headerStyle: {
+                    backgroundColor: '#1A0D0A',
+                },
+                headerTintColor: '#fff',
+                headerTitleStyle: {
+                    fontWeight: 'bold',
+                },
+                headerShadowVisible: false, // Clean look
+            }} 
           />
         </>
       )}

@@ -87,21 +87,21 @@ const MyItemsScreen = () => {
     );
 
     return (
-        <SafeAreaView className="flex-1 bg-gray-50">
-             <View className="p-4 bg-white shadow-sm z-10 mb-2">
-                <Text className="text-2xl font-bold text-gray-900">My Items</Text>
+        <SafeAreaView className="flex-1 bg-dark">
+             <View className="px-4 py-4 mb-2">
+                <Text className="text-3xl font-bold text-white">My Items</Text>
             </View>
 
             {loading ? (
                 <View className="flex-1 justify-center items-center">
-                    <ActivityIndicator size="large" color="#2563EB" />
+                    <ActivityIndicator size="large" color="#3AC9FA" />
                 </View>
             ) : (
                 <FlatList
                     data={items}
                     renderItem={renderItem}
                     keyExtractor={(item: any) => item._id}
-                    contentContainerStyle={{ padding: 16 }}
+                    contentContainerStyle={{ padding: 16, paddingBottom: 100 }}
                     ListEmptyComponent={
                         <View className="flex-1 items-center justify-center py-20">
                             <Text className="text-gray-500 text-lg">You haven't reported any items yet.</Text>

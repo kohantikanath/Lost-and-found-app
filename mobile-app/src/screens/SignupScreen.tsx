@@ -34,33 +34,35 @@ const SignupScreen = ({ navigation }: any) => {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: 'white' }}>
+    <SafeAreaView className="flex-1 bg-dark">
       <KeyboardAvoidingView 
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        style={{ flex: 1 }}
+        className="flex-1"
       >
-        <ScrollView contentContainerStyle={{ flexGrow: 1, padding: 24 }}>
-          <View style={{ marginBottom: 32, alignItems: 'center' }}>
-            <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#111827' }}>Create Account</Text>
-            <Text style={{ color: '#6b7280', marginTop: 8 }}>Join the campus community</Text>
+        <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 24 }}>
+          <View className="mb-8 items-center">
+            <Text className="text-3xl font-bold text-white">Create Account</Text>
+            <Text className="text-gray-400 mt-2">Join the campus community</Text>
           </View>
 
-          <View style={{ gap: 16 }}>
+          <View className="space-y-4">
             <View>
-              <Text style={{ color: '#374151', fontWeight: '500', marginBottom: 4 }}>Full Name</Text>
+              <Text className="text-gray-300 font-medium mb-1 ml-1">Full Name</Text>
               <TextInput 
-                style={{ backgroundColor: '#f9fafb', borderColor: '#e5e7eb', borderWidth: 1, borderRadius: 8, paddingHorizontal: 16, paddingVertical: 12 }}
+                className="bg-card border border-gray-700 rounded-xl px-4 py-3 text-white"
                 placeholder="Enter your name"
+                placeholderTextColor="#6B7280"
                 value={name}
                 onChangeText={setName}
               />
             </View>
 
-            <View>
-              <Text style={{ color: '#374151', fontWeight: '500', marginBottom: 4 }}>Email</Text>
+            <View className="mt-4">
+              <Text className="text-gray-300 font-medium mb-1 ml-1">Email</Text>
               <TextInput 
-                style={{ backgroundColor: '#f9fafb', borderColor: '#e5e7eb', borderWidth: 1, borderRadius: 8, paddingHorizontal: 16, paddingVertical: 12 }}
+                className="bg-card border border-gray-700 rounded-xl px-4 py-3 text-white"
                 placeholder="Enter your email"
+                placeholderTextColor="#6B7280"
                 keyboardType="email-address"
                 autoCapitalize="none"
                 value={email}
@@ -68,22 +70,24 @@ const SignupScreen = ({ navigation }: any) => {
               />
             </View>
 
-            <View>
-              <Text style={{ color: '#374151', fontWeight: '500', marginBottom: 4 }}>Password</Text>
+            <View className="mt-4">
+              <Text className="text-gray-300 font-medium mb-1 ml-1">Password</Text>
               <TextInput 
-                style={{ backgroundColor: '#f9fafb', borderColor: '#e5e7eb', borderWidth: 1, borderRadius: 8, paddingHorizontal: 16, paddingVertical: 12 }}
+                className="bg-card border border-gray-700 rounded-xl px-4 py-3 text-white"
                 placeholder="Create a password"
+                placeholderTextColor="#6B7280"
                 secureTextEntry
                 value={password}
                 onChangeText={setPassword}
               />
             </View>
 
-            <View>
-              <Text style={{ color: '#374151', fontWeight: '500', marginBottom: 4 }}>Confirm Password</Text>
+            <View className="mt-4">
+              <Text className="text-gray-300 font-medium mb-1 ml-1">Confirm Password</Text>
               <TextInput 
-                style={{ backgroundColor: '#f9fafb', borderColor: '#e5e7eb', borderWidth: 1, borderRadius: 8, paddingHorizontal: 16, paddingVertical: 12 }}
+                className="bg-card border border-gray-700 rounded-xl px-4 py-3 text-white"
                 placeholder="Confirm your password"
+                placeholderTextColor="#6B7280"
                 secureTextEntry
                 value={confirmPassword}
                 onChangeText={setConfirmPassword}
@@ -91,21 +95,21 @@ const SignupScreen = ({ navigation }: any) => {
             </View>
 
             <TouchableOpacity 
-              style={{ backgroundColor: '#2563eb', paddingVertical: 16, borderRadius: 8, marginTop: 16 }}
+              className="bg-secondary py-4 rounded-xl mt-8 shadow-lg shadow-orange-500/20"
               onPress={handleSignup}
               disabled={loading}
             >
               {loading ? (
                 <ActivityIndicator color="white" />
               ) : (
-                <Text style={{ color: 'white', textAlign: 'center', fontWeight: 'bold', fontSize: 18 }}>Sign Up</Text>
+                <Text className="text-white text-center font-bold text-lg">Sign Up</Text>
               )}
             </TouchableOpacity>
 
-            <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 16 }}>
-              <Text style={{ color: '#6b7280' }}>Already have an account? </Text>
+            <View className="flex-row justify-center mt-6">
+              <Text className="text-gray-400">Already have an account? </Text>
               <TouchableOpacity onPress={() => navigation.navigate('Login')}>
-                <Text style={{ color: '#2563eb', fontWeight: 'bold' }}>Sign In</Text>
+                <Text className="text-primary font-bold">Sign In</Text>
               </TouchableOpacity>
             </View>
           </View>

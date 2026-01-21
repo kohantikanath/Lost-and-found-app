@@ -29,66 +29,75 @@ const ItemDetailScreen = ({ route, navigation }: Props) => {
 
   if (loading) {
     return (
-      <View className="flex-1 justify-center items-center bg-white">
-        <ActivityIndicator size="large" color="#2563EB" />
+      <View className="flex-1 justify-center items-center bg-dark">
+        <ActivityIndicator size="large" color="#3AC9FA" />
       </View>
     );
   }
 
   if (!item) {
     return (
-      <View className="flex-1 justify-center items-center bg-white">
+      <View className="flex-1 justify-center items-center bg-dark">
         <Text className="text-red-500">Item not found</Text>
       </View>
     );
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-white" edges={['bottom', 'left', 'right']}>
+    <SafeAreaView className="flex-1 bg-dark" edges={['bottom', 'left', 'right']}>
       <ScrollView>
         {item.imageUrl ? (
             <Image 
                 source={{ uri: item.imageUrl }} 
-                className="w-full h-72 object-cover bg-gray-200" 
+                className="w-full h-80 object-cover bg-card" 
             />
         ) : (
-             <View className="w-full h-72 bg-gray-200 justify-center items-center">
-                 <Text className="text-gray-400">No Image</Text>
+             <View className="w-full h-80 bg-card justify-center items-center">
+                 <Text className="text-gray-500">No Image</Text>
              </View>
         )}
         
-        <View className="p-5">
-            <View className="flex-row justify-between items-start mb-2">
-                 <Text className="text-2xl font-bold text-gray-900 flex-1">{item.title}</Text>
-                 <View className={`px-3 py-1 rounded-full ${item.type === 'found' ? 'bg-green-100' : 'bg-red-100'}`}>
-                    <Text className={`${item.type === 'found' ? 'text-green-700' : 'text-red-700'} font-bold uppercase`}>{item.type}</Text>
+        <View className="p-6 -mt-6 bg-dark rounded-t-3xl h-full">
+            <View className="flex-row justify-between items-start mb-2 mt-2">
+                 <Text className="text-2xl font-bold text-white flex-1 mr-4">{item.title}</Text>
+                 <View className={`px-3 py-1 rounded-full ${item.type === 'found' ? 'bg-green-500/20' : 'bg-red-500/20'}`}>
+                    <Text className={`${item.type === 'found' ? 'text-green-400' : 'text-red-400'} font-bold uppercase text-xs`}>{item.type}</Text>
                 </View>
             </View>
 
-            <Text className="text-blue-600 font-medium text-lg mb-4">{item.category}</Text>
+            <Text className="text-primary font-medium text-lg mb-6">{item.category}</Text>
 
-            <View className="border-t border-gray-100 py-4">
-                <View className="flex-row mb-3">
-                    <Text className="text-gray-500 w-24">Location</Text>
-                    <Text className="text-gray-800 font-medium flex-1">{item.location}</Text>
+            <View className="bg-card rounded-2xl p-4 mb-6 border border-gray-800">
+                <View className="flex-row mb-4 items-center">
+                    <Text className="text-gray-500 w-8">📍</Text>
+                    <View>
+                        <Text className="text-gray-500 text-xs">Location</Text>
+                        <Text className="text-white font-medium">{item.location}</Text>
+                    </View>
                 </View>
-                <View className="flex-row mb-3">
-                    <Text className="text-gray-500 w-24">Date</Text>
-                    <Text className="text-gray-800 font-medium flex-1">{new Date(item.date).toLocaleDateString()} {new Date(item.date).toLocaleTimeString()}</Text>
+                <View className="flex-row mb-4 items-center">
+                    <Text className="text-gray-500 w-8">📅</Text>
+                    <View>
+                         <Text className="text-gray-500 text-xs">Date</Text>
+                         <Text className="text-white font-medium">{new Date(item.date).toLocaleDateString()} at {new Date(item.date).toLocaleTimeString()}</Text>
+                    </View>
                 </View>
-                <View className="flex-row mb-3">
-                    <Text className="text-gray-500 w-24">Contact</Text>
-                    <Text className="text-gray-800 font-medium flex-1">{item.contactInfo || 'Not provided'}</Text>
+                <View className="flex-row items-center">
+                    <Text className="text-gray-500 w-8">📞</Text>
+                    <View>
+                        <Text className="text-gray-500 text-xs">Contact</Text>
+                        <Text className="text-white font-medium">{item.contactInfo || 'Not provided'}</Text>
+                    </View>
                 </View>
             </View>
 
-            <View className="mb-6">
-                <Text className="text-gray-900 font-bold mb-2">Description</Text>
-                <Text className="text-gray-600 leading-6">{item.description || 'No description provided.'}</Text>
+            <View className="mb-8">
+                <Text className="text-white font-bold mb-2 text-lg">Description</Text>
+                <Text className="text-gray-400 leading-6">{item.description || 'No description provided.'}</Text>
             </View>
 
-            <View className="bg-yellow-50 p-4 rounded-lg border border-yellow-100">
-                <Text className="text-yellow-800 text-sm">
+            <View className="bg-orange-900/20 p-4 rounded-xl border border-orange-500/20 mb-8">
+                <Text className="text-orange-400 text-sm">
                     ⚠️ Disclaimer: Item handover happens offline at the mentioned location. Please verify ownership before claiming.
                 </Text>
             </View>

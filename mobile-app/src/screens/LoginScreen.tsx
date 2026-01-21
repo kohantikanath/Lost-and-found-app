@@ -49,26 +49,27 @@ const LoginScreen = ({ navigation }: any) => {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: 'white' }}>
+    <SafeAreaView className="flex-1 bg-dark">
       <KeyboardAvoidingView 
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        style={{ flex: 1 }}
+        className="flex-1"
       >
         <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 24 }}>
-          <View style={{ marginBottom: 40, alignItems: 'center' }}>
-            <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#2563eb' }}>Campus</Text>
-            <Text style={{ fontSize: 24, fontWeight: '600', color: '#111827' }}>Lost & Found</Text>
+          <View className="mb-10 items-center">
+            <Text className="text-4xl font-bold text-primary mb-2">Campus</Text>
+            <Text className="text-3xl font-semibold text-white">Lost & Found</Text>
           </View>
 
-          <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#111827', marginBottom: 8 }}>Welcome Back</Text>
-          <Text style={{ color: '#6b7280', marginBottom: 32 }}>Please sign in to continue</Text>
+          <Text className="text-2xl font-bold text-white mb-2">Welcome Back</Text>
+          <Text className="text-gray-400 mb-8">Please sign in to continue</Text>
 
-          <View style={{ gap: 16 }}>
+          <View className="space-y-4">
             <View>
-              <Text style={{ color: '#374151', fontWeight: '500', marginBottom: 4 }}>Email</Text>
+              <Text className="text-gray-300 font-medium mb-1 ml-1">Email</Text>
               <TextInput 
-                style={{ backgroundColor: '#f9fafb', borderColor: '#e5e7eb', borderWidth: 1, borderRadius: 8, paddingHorizontal: 16, paddingVertical: 12 }}
+                className="bg-card border border-gray-700 rounded-xl px-4 py-3 text-white"
                 placeholder="Enter your email"
+                placeholderTextColor="#6B7280"
                 keyboardType="email-address"
                 autoCapitalize="none"
                 value={email}
@@ -76,11 +77,12 @@ const LoginScreen = ({ navigation }: any) => {
               />
             </View>
 
-            <View>
-              <Text style={{ color: '#374151', fontWeight: '500', marginBottom: 4 }}>Password</Text>
+            <View className="mt-4">
+              <Text className="text-gray-300 font-medium mb-1 ml-1">Password</Text>
               <TextInput 
-                style={{ backgroundColor: '#f9fafb', borderColor: '#e5e7eb', borderWidth: 1, borderRadius: 8, paddingHorizontal: 16, paddingVertical: 12 }}
+                className="bg-card border border-gray-700 rounded-xl px-4 py-3 text-white"
                 placeholder="Enter your password"
+                placeholderTextColor="#6B7280"
                 secureTextEntry
                 value={password}
                 onChangeText={setPassword}
@@ -88,21 +90,21 @@ const LoginScreen = ({ navigation }: any) => {
             </View>
 
             <TouchableOpacity 
-              style={{ backgroundColor: '#2563eb', paddingVertical: 16, borderRadius: 8, marginTop: 8 }}
+              className="bg-secondary py-4 rounded-xl mt-6 shadow-lg shadow-orange-500/20"
               onPress={handleLogin}
               disabled={loading}
             >
               {loading ? (
                 <ActivityIndicator color="white" />
               ) : (
-                <Text style={{ color: 'white', textAlign: 'center', fontWeight: 'bold', fontSize: 18 }}>Sign In</Text>
+                <Text className="text-white text-center font-bold text-lg">Sign In</Text>
               )}
             </TouchableOpacity>
 
-            <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 16 }}>
-              <Text style={{ color: '#6b7280' }}>Don't have an account? </Text>
+            <View className="flex-row justify-center mt-6">
+              <Text className="text-gray-400">Don't have an account? </Text>
               <TouchableOpacity onPress={() => navigation.navigate('Signup')}>
-                <Text style={{ color: '#2563eb', fontWeight: 'bold' }}>Sign Up</Text>
+                <Text className="text-primary font-bold">Sign Up</Text>
               </TouchableOpacity>
             </View>
           </View>
